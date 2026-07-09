@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WalletApp.Views.CardDetailPage"
+             Title="Card Details"
+             BackgroundColor="{StaticResource PageBackgroundColor}">
+    <ScrollView>
+        <StackLayout Padding="16" Spacing="16">
+            <Frame Style="{StaticResource CardStyle}">
+                <StackLayout Spacing="8">
+                    <Label Text="{Binding SelectedCard.Name}" Style="{StaticResource HeadingStyle}" />
+                    <Label Text="{Binding SelectedCard.Brand, StringFormat='Brand: {0}'}" Style="{StaticResource BodyStyle}" />
+                    <Label Text="{Binding SelectedCard.CardNumber, StringFormat='Card #: •••• {0:000000}'}" Style="{StaticResource BodyStyle}" />
+                    <Label Text="{Binding SelectedCard.Points, StringFormat='Points: {0}'}" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource PrimaryColor}" />
+                </StackLayout>
+            </Frame>
+
+            <Label Text="Recent Transactions" Style="{StaticResource HeadingStyle}" />
+            <CollectionView ItemsSource="{Binding Transactions}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Style="{StaticResource CardStyle}" Margin="0,4">
+                            <Grid ColumnDefinitions="*,100">
+                                <StackLayout Grid.Column="0" Spacing="4">
+                                    <Label Text="{Binding Merchant}" FontAttributes="Bold" FontSize="14" />
+                                    <Label Text="{Binding TransactionDate, StringFormat='{0:MMM dd, yyyy}'}" FontSize="11" TextColor="{StaticResource TextSecondaryColor}" />
+                                </StackLayout>
+                                <StackLayout Grid.Column="1" HorizontalOptions="End">
+                                    <Label Text="{Binding Amount, StringFormat='${0:F2}'}" FontSize="14" FontAttributes="Bold" HorizontalTextAlignment="End" />
+                                    <Label Text="{Binding PointsEarned, StringFormat='+{0}pts'}" FontSize="11" TextColor="{StaticResource SuccessColor}" HorizontalTextAlignment="End" />
+                                </StackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <StackLayout Spacing="10" Margin="0,20">
+                <Button Text="Edit" Command="{Binding EditCardCommand}" Style="{StaticResource ButtonStyle}" BackgroundColor="{StaticResource SecondaryColor}" />
+                <Button Text="Delete" Command="{Binding DeleteCardCommand}" Style="{StaticResource ButtonStyle}" BackgroundColor="{StaticResource ErrorColor}" />
+            </StackLayout>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

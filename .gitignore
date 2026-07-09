@@ -1,58 +1,44 @@
-# Gradle files
-.gradle/
-build/
-*.apk
-*.ap_
-*.aab
-
-# Local configuration file (sdk path, etc)
-local.properties
-
-# Generated files
+# Build results
 bin/
-gen/
-.classpath
-.project
-.cproject
-.c9/
-*.class
-*.jar
-*.jks
+obj/
+.vs/
+.vscode/
 
-# Android Studio specific files
+# NuGet
+.nuget/
+packages/
+*.nupkg
+
+# MAUI specific
+MauiProgram.Designer.cs
+*.maui.aar
+
+# Database
+*.db
+*.db-wal
+*.db-shm
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# IDE
+*.user
+*.suo
+*.sln.iml
 .idea/
-.gradle
+
+# Local settings
+appsettings.local.json
 local.properties
-*.iml
-.DS_Store
-out/
-
-# Mac
-.DS_Store
-
-# Kotlin
-kotlin-build/
-.kotlin/
-
-# Build outputs
-*.aar
-*.ap_
-*.apk
-*.exe
-*.o
-*.so
 
 # Logs
-logs
+logs/
 *.log
-npm-debug.log*
 
 # Build artifacts
-**/*.dex
-**/*.class
-**/*.jar
-**/*.so
-**/*.dylib
-**/*.dll
-**/*.exe
-**/*.o
+*.app/
+*.ipa/
+*.apk
+*.aab
+*.msix

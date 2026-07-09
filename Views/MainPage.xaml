@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WalletApp.Views.MainPage"
+             Title="My Loyalty Cards"
+             BackgroundColor="{StaticResource PageBackgroundColor}">
+    <Grid RowDefinitions="*,Auto" Padding="0">
+        <RefreshView Command="{Binding RefreshCommand}" IsRefreshing="{Binding IsLoading}">
+            <CollectionView ItemsSource="{Binding Cards}" SelectionMode="Single">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Style="{StaticResource CardStyle}" Margin="8,4">
+                            <Grid ColumnDefinitions="*,100" RowDefinitions="Auto,Auto,Auto">
+                                <StackLayout Grid.Column="0" Grid.RowSpan="3" Spacing="4">
+                                    <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="18" />
+                                    <Label Text="{Binding Brand}" FontSize="12" TextColor="{StaticResource TextSecondaryColor}" />
+                                    <Label Text="{Binding CardNumber, StringFormat='•••• {0:000000}'}" FontSize="11" TextColor="{StaticResource TextSecondaryColor}" />
+                                </StackLayout>
+                                <StackLayout Grid.Column="1" Grid.Row="0" Grid.RowSpan="3" Spacing="4" HorizontalOptions="End">
+                                    <Label Text="{Binding Points}" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource PrimaryColor}" HorizontalTextAlignment="End" />
+                                    <Label Text="points" FontSize="10" TextColor="{StaticResource TextSecondaryColor}" HorizontalTextAlignment="End" />
+                                </StackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.EmptyView>
+                    <StackLayout Padding="20" Spacing="10" VerticalOptions="CenterAndExpand">
+                        <Label Text="No loyalty cards yet" Style="{StaticResource HeadingStyle}" HorizontalTextAlignment="Center" />
+                        <Label Text="Tap the + button to add a card" Style="{StaticResource BodyStyle}" HorizontalTextAlignment="Center" />
+                    </StackLayout>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </RefreshView>
+        <StackLayout Grid.Row="1" Padding="16" Spacing="10">
+            <Button Text="+ Add Card" Command="{Binding AddCardCommand}" Style="{StaticResource ButtonStyle}" />
+        </StackLayout>
+    </Grid>
+</ContentPage>

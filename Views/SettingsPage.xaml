@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WalletApp.Views.SettingsPage"
+             Title="Settings"
+             BackgroundColor="{StaticResource PageBackgroundColor}">
+    <ScrollView>
+        <StackLayout Padding="16" Spacing="20">
+            <Label Text="Security" Style="{StaticResource HeadingStyle}" />
+            <StackLayout Spacing="10">
+                <Label Text="Enable Biometric Authentication" />
+                <Switch IsToggled="{Binding EnableBiometric}" />
+            </StackLayout>
+
+            <Label Text="Notifications" Style="{StaticResource HeadingStyle}" Margin="0,20,0,0" />
+            <StackLayout Spacing="10">
+                <Label Text="Enable Notifications" />
+                <Switch IsToggled="{Binding EnableNotifications}" />
+            </StackLayout>
+
+            <Label Text="About" Style="{StaticResource HeadingStyle}" Margin="0,20,0,0" />
+            <Label Text="{Binding AppVersion, StringFormat='Version {0}'}" FontSize="12" TextColor="{StaticResource TextSecondaryColor}" />
+
+            <StackLayout Spacing="10" Margin="0,30">
+                <Button Text="Clear Cache" Command="{Binding ClearCacheCommand}" Style="{StaticResource ButtonStyle}" BackgroundColor="{StaticResource SecondaryColor}" />
+                <Button Text="About App" Command="{Binding AboutCommand}" Style="{StaticResource ButtonStyle}" BackgroundColor="{StaticResource TertiaryColor}" />
+                <Button Text="Logout" Command="{Binding LogoutCommand}" Style="{StaticResource ButtonStyle}" BackgroundColor="{StaticResource ErrorColor}" />
+            </StackLayout>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WalletApp.Views.ScanPage"
+             Title="Scan Barcode"
+             BackgroundColor="{StaticResource PageBackgroundColor}">
+    <StackLayout Padding="16" Spacing="16">
+        <Label Text="Align barcode within the frame" Style="{StaticResource BodyStyle}" HorizontalTextAlignment="Center" />
+        
+        <!-- ZXing Camera View would be placed here -->
+        <Frame BackgroundColor="#000000" BorderColor="{StaticResource PrimaryColor}" CornerRadius="12" Padding="0" HasShadow="True" HeightRequest="300" />
+
+        <Label Text="{Binding ScannedText, StringFormat='Scanned: {0}'}" FontSize="14" IsVisible="{Binding ScannedText, Converter={StaticResource StringToBoolConverter}}" />
+        
+        <Button Text="Turn Torch On" Command="{Binding ToggleTorchCommand}" Style="{StaticResource ButtonStyle}" />
+        <Button Text="Use Scanned Value" Command="{Binding UseScannedValueCommand}" Style="{StaticResource ButtonStyle}" BackgroundColor="{StaticResource SuccessColor}" />
+    </StackLayout>
+</ContentPage>

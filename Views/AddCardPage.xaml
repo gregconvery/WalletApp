@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WalletApp.Views.AddCardPage"
+             Title="Add Loyalty Card"
+             BackgroundColor="{StaticResource PageBackgroundColor}">
+    <ScrollView>
+        <StackLayout Padding="16" Spacing="16">
+            <Entry Placeholder="Card Name" Text="{Binding CardName}" Margin="0,10" />
+            <Entry Placeholder="Card Number" Text="{Binding CardNumber}" Margin="0,10" />
+            <Entry Placeholder="Brand" Text="{Binding Brand}" Margin="0,10" />
+            <Entry Placeholder="Initial Points" Text="{Binding Points}" Keyboard="Numeric" Margin="0,10" />
+            
+            <Label Text="{Binding ErrorMessage}" TextColor="{StaticResource ErrorColor}" IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}" Margin="0,10" />
+            
+            <Button Text="Save Card" Command="{Binding SaveCardCommand}" Style="{StaticResource ButtonStyle}" Margin="0,20" />
+            <Button Text="Cancel" Command="{Binding CancelCommand}" BackgroundColor="{StaticResource SecondaryColor}" Margin="0,10" />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

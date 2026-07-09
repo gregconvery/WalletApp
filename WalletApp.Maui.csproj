@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.Maui.Sdk">
+    <PropertyGroup>
+        <TargetFrameworks>net8.0-android;net8.0-ios;net8.0-maccatalyst;net8.0-windows10.0.19041.0</TargetFrameworks>
+        <TargetFrameworks Condition="$([msbuild]::GetTargetPlatformIdentifier('$(TargetFrameworks)')) == 'windows'">$(TargetFrameworks.Replace('net8.0-windows10.0.19041.0', 'net8.0-windows10.0.19041.0'))</TargetFrameworks>
+        <OutputType>Exe</OutputType>
+        <UseMaui>true</UseMaui>
+        <SingleProject>true</SingleProject>
+
+        <!-- App Metadata -->
+        <ApplicationTitle>WalletApp</ApplicationTitle>
+        <ApplicationId>com.walletapp.maui</ApplicationId>
+        <ApplicationIdGuid>12345678-1234-1234-1234-123456789012</ApplicationIdGuid>
+        <ApplicationVersion>1</ApplicationVersion>
+        <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+
+        <!-- Versions -->
+        <SupportedOSPlatformVersion Condition="$([msbuild]::GetTargetPlatformIdentifier('$(TargetFrameworks)')) == 'ios'">14.2</SupportedOSPlatformVersion>
+        <SupportedOSPlatformVersion Condition="$([msbuild]::GetTargetPlatformIdentifier('$(TargetFrameworks)')) == 'maccatalyst'">13.1</SupportedOSPlatformVersion>
+        <SupportedOSPlatformVersion Condition="$([msbuild]::GetTargetPlatformIdentifier('$(TargetFrameworks)')) == 'android'">21.0</SupportedOSPlatformVersion>
+        <SupportedOSPlatformVersion Condition="$([msbuild]::GetTargetPlatformIdentifier('$(TargetFrameworks)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+
+        <LangVersion>latest</LangVersion>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <!-- NuGet Package References -->
+    <ItemGroup>
+        <!-- MAUI Core -->
+        <PackageReference Include="Microsoft.Maui.Controls" Version="8.0.0" />
+        <PackageReference Include="Microsoft.Maui.Controls.Hosting" Version="8.0.0" />
+
+        <!-- MVVM -->
+        <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+
+        <!-- Database -->
+        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.0" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.0" />
+
+        <!-- API Client -->
+        <PackageReference Include="Refit" Version="7.0.0" />
+        <PackageReference Include="HttpClientInterceptor.Core" Version="2.0.0" />
+
+        <!-- Barcode/QR -->
+        <PackageReference Include="ZXing.Net.Maui" Version="0.4.0" />
+
+        <!-- Security -->
+        <PackageReference Include="Microsoft.Maui.Storage" Version="8.0.0" />
+
+        <!-- Logging -->
+        <PackageReference Include="Serilog" Version="3.1.1" />
+        <PackageReference Include="Serilog.Extensions.Logging" Version="8.0.0" />
+
+        <!-- Configuration -->
+        <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+        <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+
+        <!-- Testing -->
+        <PackageReference Include="xunit" Version="2.6.6" />
+        <PackageReference Include="Moq" Version="4.20.70" />
+        <PackageReference Include="xunit.runner.visualstudio" Version="2.5.4" />
+    </ItemGroup>
+
+</Project>
